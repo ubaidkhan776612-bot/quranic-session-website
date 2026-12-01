@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pricing Plans | Quranic Session</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .pricing-page {
+            background: #f0f7f3;
+            color: #123d2b;
+            min-height: 100vh;
+            padding: 45px 20px 70px;
+        }
+
+        .pricing-heading {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 30px;
+        }
+
+        .pricing-heading .subtitle {
+            color: #087c45;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .pricing-heading h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(28px, 4vw, 42px);
+            color: #123d2b;
+            margin-bottom: 12px;
+        }
+
+        .pricing-heading p {
+            color: #52675d;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .pricing-controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            margin: 30px auto;
+        }
+
+        .package-toggle {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 5px;
+            border-radius: 40px;
+            box-shadow: 0 3px 12px #00000012;
+            border: 1px solid #dce9e0;
+        }
+
+        .package-toggle button {
+            border: none;
+            background: transparent;
+            padding: 13px 22px;
+            border-radius: 30px;
+            cursor: pointer;
+            color: #345445;
+            font-weight: 600;
+        }
+
+        .package-toggle button.active {
+            background: #087c45;
+            color: white;
+        }
+
+        .save-label {
+            background: #f2d45b;
+            color: #183d2b;
+            font-size: 10px;
+            padding: 4px 7px;
+            border-radius: 10px;
+            margin-left: 5px;
+        }
+
+        .currency-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .currency-toggle button {
+            border: 1px solid transparent;
+            background: transparent;
+            color: #345445;
+            padding: 11px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .currency-toggle button.active {
+            background: #087c45;
+            color: white;
+        }
+
+        .pricing-note {
+            text-align: center;
+            color: #52675d;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 35px auto 25px;
+        }
+
+        .pricing-note strong {
+            color: #087c45;
+        }
+
+        .pricing-note a {
+            color: #087c45;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: stretch;
+        }
+
+        .price-card {
+            position: relative;
+            background: white;
+            border: 1px solid #dce9e0;
+            border-radius: 25px;
+            padding: 28px 24px 24px;
+            box-shadow: 0 8px 18px #123d2b12;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-card h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            color: #123d2b;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: #123d2b;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .price small {
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .classes {
+            color: #087c45;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            padding: 0;
+            margin: 0 0 25px;
+        }
+
+        .price-card li {
+            color: #52675d;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .price-card li::before {
+            content: "✓";
+            color: #087c45;
+            font-weight: bold;
+            margin-right: 9px;
+        }
+
+        .price-card .get-started {
+            display: block;
+            margin-top: auto;
+            text-decoration: none;
+            border: 1px solid #b9dfca;
+            color: #087c45;
+            background: white;
+            padding: 13px 10px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .price-card .get-started:hover {
+            background: #087c45;
+            color: white;
+        }
+
+        .price-card.popular {
+            background: #087c45;
+            border: 2px solid #d8b83e;
+            color: white;
+        }
+
+        .price-card.popular h2,
+        .price-card.popular .price,
+        .price-card.popular .classes,
+        .price-card.popular li {
+            color: white;
+        }
+
+        .price-card.popular .classes {
+            color: #f2d45b;
+        }
+
+        .price-card.popular li::before {
+            color: #f2d45b;
+        }
+
+        .price-card.popular .get-started {
+            background: #d8b83e;
+            border-color: #d8b83e;
+            color: #173d2b;
+        }
+
+        .price-card.popular .get-started:hover {
+            background: white;
+            border-color: white;
+        }
+
+        .plan-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d8b83e;
+            color: #173d2b;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .best-value-badge {
+            background: #087c45;
+            color: white;
+        }
+
+        .billing-info {
+            text-align: center;
+            font-size: 12px;
+            color: #52675d;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 1000px) {
+            .pricing-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 700px;
+                row-gap: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pricing-page {
+                padding: 35px 15px 50px;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+                max-width: 380px;
+            }
+
+            .package-toggle button {
+                padding: 11px 13px;
+                font-size: 12px;
+            }
+
+            .currency-toggle button {
+                padding: 10px 13px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        Welcome to Quranic Session | Online Quran & Arabic Academy
+    </div>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                QURANIC SESSION
+                <span>Online Quran & Arabic Academy</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+
+            <a href="/trial" class="nav-button">Book Free Trial</a>
+
+        </nav>
+    </header>
+
+    <main class="pricing-page">
+
+        <section class="pricing-heading">
+
+            <span class="subtitle">PRICING PLANS</span>
+
+            <h1>Flexible & Affordable Quran Learning Plans</h1>
+
+            <p>
+                Affordable online Quran classes tailored to beginners
+                and advanced learners.
+            </p>
+
+        </section>
+
+        <section class="pricing-controls">
+
+            <div class="package-toggle">
+
+                <button id="monthlyBtn" class="active"
+                        onclick="setPackage('monthly')">
+                    Monthly Package
+                </button>
+
+                <button id="yearlyBtn"
+                        onclick="setPackage('yearly')">
+                    Yearly Package
+                    <span class="save-label">Save 10%</span>
+                </button>
+
+            </div>
+
+            <div class="currency-toggle">
+
+                <button id="usdBtn" class="active"
+                        onclick="setCurrency('USD')">
+                    $ USD
+                </button>
+
+                <button id="gbpBtn"
+                        onclick="setCurrency('GBP')">
+                    £ GBP
+                </button>
+
+            </div>
+
+        </section>
+
+        <p class="pricing-note">
+            Prices are inclusive of all materials.
+            Save an extra <strong>10%</strong> on every sibling you register!
+            <a href="/contact">Need a custom plan? Contact us</a>
+        </p>
+
+        <section class="pricing-cards">
+
+            <!-- STARTER -->
+            <div class="price-card">
+
+                <h2>Starter</h2>
+
+                <div class="price">
+                    <span class="price-value" data-usd="35" data-gbp="28">$35</span>
+                    <small>/month</small>
+                </div>
+
+                <p class="classes">2 Classes / Week</p>
+
+                <ul>
+                    <li>8 Lessons per Month</li>
+                    <li>Progress Reports</li>
+                    <li>Qualified Quran Tutor</li>
+                    <li>Ideal for Busy Learners</li>
+                    <li>10% Family Discount</li>
+                    <li>E-Certificate</li>
+                </ul>
+
+                <a href="/trial" class="get-started">Get Started</a>
+
+            </div>
+
+            <!-- STANDARD -->
+            <div class="price-card">
+
+                <h2>Standard</h2>
+
+                <div class="price">
+                    <span class="price-value" data-usd="47" data-gbp="37">$47</span>
+                    <small>/month</small>
+                </div>
+
+                <p class="classes">3 Classes / Week</p>
+
+                <ul>
+                    <li>12 Lessons per Month</li>
+                    <li>Progress Reports</li>
+                    <li>Qualified Quran Tutor</li>
+                    <li>Best for Kids</li>
+                    <li>E-Certificate</li>
+                    <li>10% Family Discount</li>
+                </ul>
+
+                <a href="/trial" class="get-started">Get Started</a>
+
+            </div>
+
+            <!-- REGULAR -->
+            <div class="price-card popular">
+
+                <span class="plan-badge">MOST POPULAR</span>
+
+                <h2>Regular</h2>
+
+                <div class="price">
+                    <span class="price-value" data-usd="60" data-gbp="47">$60</span>
+                    <small>/month</small>
+                </div>
+
+                <p class="classes">4 Classes / Week</p>
+
+                <ul>
+                    <li>16 Lessons per Month</li>
+                    <li>Progress Reports</li>
+                    <li>Qualified Quran Tutor</li>
+                    <li>Accelerated Growth</li>
+                    <li>E-Certificate</li>
+                    <li>10% Family Discount</li>
+                </ul>
+
+                <a href="/trial" class="get-started">Get Started</a>
+
+            </div>
+
+            <!-- FAST-TRACK -->
+            <div class="price-card">
+
+                <span class="plan-badge best-value-badge">BEST VALUE</span>
+
+                <h2>Fast-track</h2>
+
+                <div class="price">
+                    <span class="price-value" data-usd="73" data-gbp="57">$73</span>
+                    <small>/month</small>
+                </div>
+
+                <p class="classes">5 Classes / Week</p>
+
+                <ul>
+                    <li>20 Lessons per Month</li>
+                    <li>Progress Reports</li>
+                    <li>Qualified Quran Tutor</li>
+                    <li>Accelerated Growth</li>
+                    <li>E-Certificate</li>
+                    <li>10% Family Discount</li>
+                </ul>
+
+                <a href="/trial" class="get-started">Get Started</a>
+
+            </div>
+
+        </section>
+
+        <p class="billing-info" id="billingInfo">
+            Monthly billing. No long-term commitment.
+        </p>
+
+    </main>
+
+    <footer class="footer">
+        <h2>Quranic Session</h2>
+        <p>Online Quran & Arabic Academy</p>
+        <p>WhatsApp: +44 7763476675</p>
+        <p>Learn Quran. Understand Islam. Strengthen Your Faith.</p>
+    </footer>
+
+    <script>
+        let selectedCurrency = "USD";
+        let selectedPackage = "monthly";
+
+        function setCurrency(currency) {
+            selectedCurrency = currency;
+
+            document.getElementById("usdBtn").classList.toggle(
+                "active", currency === "USD"
+            );
+
+            document.getElementById("gbpBtn").classList.toggle(
+                "active", currency === "GBP"
+            );
+
+            updatePrices();
+        }
+
+        function setPackage(packageType) {
+            selectedPackage = packageType;
+
+            document.getElementById("monthlyBtn").classList.toggle(
+                "active", packageType === "monthly"
+            );
+
+            document.getElementById("yearlyBtn").classList.toggle(
+                "active", packageType === "yearly"
+            );
+
+            updatePrices();
+        }
+
+        function updatePrices() {
+            const symbols = {
+                USD: "$",
+                GBP: "£"
+            };
+
+            document.querySelectorAll(".price-value").forEach(function(price) {
+                let amount = Number(price.dataset[selectedCurrency.toLowerCase()]);
+
+                if (selectedPackage === "yearly") {
+                    amount = amount * 0.90;
+                }
+
+                price.textContent = symbols[selectedCurrency] +
+                    amount.toFixed(2).replace(/\.00$/, "");
+            });
+
+            const billingInfo = document.getElementById("billingInfo");
+
+            if (selectedPackage === "yearly") {
+                billingInfo.textContent =
+                    "Yearly package: 10% discount applied. " +
+                    "The displayed price is the discounted monthly equivalent.";
+            } else {
+                billingInfo.textContent =
+                    "Monthly billing. No long-term commitment.";
+            }
+
+            document.querySelectorAll(".price-card .price small").forEach(
+                function(label) {
+                    label.textContent = selectedPackage === "yearly"
+                        ? "/month equivalent"
+                        : "/month";
+                }
+            );
+        }
+    </script>
+
+</body>
+</html>

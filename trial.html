@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Free Trial Booking | Quranic Session</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f9f4;
+            color: #244b35;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            padding: 22px 8%;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #ffffff;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #f2d58a;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .container h2 {
+            text-align: center;
+            color: #176b45;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #244b35;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d5e2d7;
+            border-radius: 7px;
+            font-size: 15px;
+            background: #ffffff;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #176b45;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-button:hover {
+            background: #105536;
+        }
+
+        .success {
+            background: #e8f7e9;
+            border: 1px solid #9bd2a0;
+            color: #176b45;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .email-status {
+            color: #8a6500;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #176b45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px;
+                padding: 22px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Quranic Session</h1>
+    <p>Online Quran and Arabic Academy</p>
+</header>
+
+<div class="container">
+
+    <h2>Book Your Free Trial</h2>
+
+    <p class="intro">
+        Start your Quran learning journey with us.
+        Fill in the form below to book your free trial class.
+    </p>
+
+    {% if success %}
+
+        <div class="success">
+            <h3>Alhamdulillah! Booking Submitted</h3>
+
+            <p>
+                Thank you for booking your free trial.
+                Your details have been saved successfully.
+            </p>
+
+            {% if email_sent %}
+                <p class="email-status">
+                    Your booking notification has been sent to the academy.
+                </p>
+            {% else %}
+                <p class="email-status">
+                    Your booking is saved, but the email notification
+                    could not be sent. Please contact the academy.
+                </p>
+            {% endif %}
+        </div>
+
+    {% else %}
+
+        <form action="{{ url_for('trial') }}" method="POST">
+
+            <div class="form-group">
+                <label for="student_name">Student Full Name</label>
+                <input
+                    type="text"
+                    id="student_name"
+                    name="student_name"
+                    required
+                    placeholder="Enter student full name"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="Enter email address"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="contact_number">WhatsApp Number</label>
+                <input
+                    type="tel"
+                    id="contact_number"
+                    name="contact_number"
+                    required
+                    placeholder="Include country code"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <input
+                    type="text"
+                    id="country"
+                    name="country"
+                    required
+                    placeholder="Enter your country"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="course">Select Course</label>
+
+                <select id="course" name="course" required>
+                    <option value="">Select a course</option>
+
+                    <option value="Quran Reading with Tajweed"
+                    {% if selected_course == "Quran Reading with Tajweed" %}selected{% endif %}>
+                        Quran Reading with Tajweed
+                    </option>
+
+                    <option value="Noorani Qaida"
+                    {% if selected_course == "Noorani Qaida" %}selected{% endif %}>
+                        Noorani Qaida
+                    </option>
+
+                    <option value="Quran Memorization (Hifz)"
+                    {% if selected_course == "Quran Memorization (Hifz)" %}selected{% endif %}>
+                        Quran Memorization (Hifz)
+                    </option>
+
+                    <option value="Quran Tafseer"
+                    {% if selected_course == "Quran Tafseer" %}selected{% endif %}>
+                        Quran Tafseer
+                    </option>
+
+                    <option value="Arabic Language"
+                    {% if selected_course == "Arabic Language" %}selected{% endif %}>
+                        Arabic Language
+                    </option>
+
+                    <option value="Quran for Kids"
+                    {% if selected_course == "Quran for Kids" %}selected{% endif %}>
+                        Quran for Kids
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="preferred_date">Preferred Date</label>
+                <input
+                    type="date"
+                    id="preferred_date"
+                    name="preferred_date"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="preferred_time">Preferred Time</label>
+                <input
+                    type="time"
+                    id="preferred_time"
+                    name="preferred_time"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="submit-button">
+                Book My Free Trial
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    <a href="/" class="back-link">
+        Back to Home
+    </a>
+
+</div>
+
+<footer>
+    © Quranic Session Online Quran and Arabic Academy
+</footer>
+
+</body>
+</html>

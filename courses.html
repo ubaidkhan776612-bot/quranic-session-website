@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Courses | Quranic Session</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7faf7;
+    color: #183b2c;
+}
+
+header {
+    background: #075438;
+    padding: 20px 6%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    color: #e6c46a;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    display: block;
+    color: white;
+    font-size: 12px;
+    margin-top: 5px;
+    font-weight: normal;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #e6c46a;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: #eaf3ed;
+}
+
+.hero h1 {
+    font-size: 42px;
+    color: #075438;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #52685b;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.gold-line {
+    width: 75px;
+    height: 4px;
+    background: #c9a64b;
+    margin: 20px auto;
+    border-radius: 5px;
+}
+
+.courses-section {
+    padding: 55px 7%;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.course-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+}
+
+.course-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.course-content {
+    padding: 23px;
+}
+
+.course-content h2 {
+    color: #075438;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.course-content p {
+    color: #66736b;
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 72px;
+}
+
+.enroll-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 23px;
+    background: #075438;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.enroll-btn:hover {
+    background: #c9a64b;
+    color: #173b2a;
+}
+
+footer {
+    background: #075438;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: #e6c46a;
+}
+
+@media (max-width: 900px) {
+    .courses-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .navbar {
+        justify-content: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            QURANIC SESSION
+            <span>Online Quran & Arabic Academy</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/courses">Courses</a></li>
+            <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/contact">Contact</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+<section class="hero">
+
+    <h1>Explore Our Courses</h1>
+
+    <div class="gold-line"></div>
+
+    <p>
+      <h3>Begin your Quran learning journey with caring, certified teachers.</p>
+<p> Personalized online classes for kids and adults, at a time that suits you.</h3> 
+    </p>
+
+</section>
+
+<section class="courses-section">
+
+    <div class="courses-grid">
+
+        <!-- 1. Quran Tajweed -->
+
+        <div class="course-card">
+
+            <img
+                <img src="https://www.tajweedclasses.online/Assets/home.png?auto=format&fit=crop&q=80&w=900"
+     alt="Student learning Quran with Tajweed online">
+
+            <div class="course-content">
+
+                <h2>Quran Reading with Tajweed</h2>
+
+                <p>
+                    Learn to read the Holy Quran correctly
+                    with proper pronunciation and Tajweed rules.
+                </p>
+
+                <a href="/enroll?course=Quran%20Reading%20with%20Tajweed"
+                   class="enroll-btn">Enroll Now</a>
+
+            </div>
+        </div>
+
+        <!-- 2. Hifz -->
+
+        <div class="course-card">
+
+            <img
+               <img src="https://quran.alkafeel.net/res/img/news/d08pjjcT6SocaqeZ/album/z6Op4MPPMm.jpg"
+     alt="Students learning Quran memorization Hifz">
+
+            <div class="course-content">
+
+                <h2>Quran Memorization (Hifz)</h2>
+
+                <p>
+                    Memorize the Holy Quran with a structured
+                    learning plan and regular revision.
+                </p>
+
+                <a href="/enroll?course=Quran%20Memorization"
+                   class="enroll-btn">Enroll Now</a>
+
+            </div>
+        </div>
+
+        <!-- 3. Tafseer -->
+
+        <div class="course-card">
+
+            <img
+                <img src="https://wahialquran.com/_next/image?q=75&url=%2Fcourses%2FTafseer+Studies.webp&w=3840"
+     alt="Student studying Quran Tafseer and meaning">
+
+            <div class="course-content">
+
+                <h2>Tafseer & Translation</h2>
+
+                <p>
+                    Understand the meanings, translations
+                    and messages of the Holy Quran.
+                </p>
+
+                <a href="/enroll?course=Tafseer%20and%20Translation"
+                   class="enroll-btn">Enroll Now</a>
+
+            </div>
+        </div>
+
+        <!-- 4. Arabic Language -->
+
+        <div class="course-card">
+
+            <img
+                <img src="https://pub-b5e786ccffef42dab45b515750b94ca0.r2.dev/schools/ChIJXdAOYghjiz4R2L63/1-408c95bfc8.jpg"
+     alt="Students learning Arabic letters">
+
+            <div class="course-content">
+
+                <h2>Arabic Language Course</h2>
+
+                <p>
+                    Learn Arabic vocabulary, grammar,
+                    reading and basic conversation skills.
+                </p>
+
+                <a href="/enroll?course=Arabic%20Language"
+                   class="enroll-btn">Enroll Now</a>
+
+            </div>
+        </div>
+
+        <!-- 5. Kids Quran -->
+
+        <div class="course-card">
+
+            <img
+                <img src="https://images.leadconnectorhq.com/image/f_webp/q_80/r_1200/u_https%3A/assets.cdn.filesafe.space/L3qopnUUjhZx5Ln36JcS/media/67821c9f8fcd506185667df6.jpeg"
+     alt="Young student learning Quran online">
+
+            <div class="course-content">
+
+                <h2>Quran Courses for Kids</h2>
+
+                <p>
+                    A friendly and engaging Quran learning
+                    experience specially designed for children.
+                </p>
+
+                <a href="/enroll?course=Quran%20Courses%20for%20Kids"
+                   class="enroll-btn">Enroll Now</a>
+
+            </div>
+        </div>
+
+        <!-- 6. Noorani Qaida -->
+
+        <div class="course-card">
+
+            <img
+                <img src="https://quranreadingcenter.com/wp-content/uploads/2025/09/Noorani-Qaida-for-Kids-%E2%80%94-Online-Beginner-Lessons.png"
+     alt="Student learning Noorani Qaida">
+
+            <div class="course-content">
+
+                <h2>Noorani Qaida</h2>
+
+                <p>
+                    Start your Quran learning journey by
+                    learning Arabic letters and basic reading.
+                </p>
+
+                <a href="/enroll?course=Noorani%20Qaida"
+                   class="enroll-btn">Enroll Now</a>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <strong>QURANIC SESSION</strong>
+
+    <p>Online Quran & Arabic Academy</p>
+
+    <p>Contact: +44 7763476675</p>
+
+    <p>© 2026 Quranic Session. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>

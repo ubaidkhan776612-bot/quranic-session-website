@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Quranic Session</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .contact-page {
+            background: #f0f7f3;
+            color: #173d2b;
+            padding: 45px 20px 70px;
+        }
+
+        .contact-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .contact-heading span {
+            color: #087c45;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .contact-heading h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin: 12px 0;
+        }
+
+        .contact-heading p {
+            color: #52675d;
+            line-height: 1.7;
+        }
+
+        .quick-contact {
+            max-width: 1100px;
+            margin: 0 auto 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px #123d2b12;
+        }
+
+        .quick-info {
+            background: #087c45;
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .quick-info h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .quick-info p {
+            line-height: 1.8;
+            color: #e8f5ec;
+            margin-bottom: 20px;
+        }
+
+        .quick-info .gold-text {
+            color: #f2d45b;
+            font-weight: bold;
+        }
+
+        .quick-form {
+            padding: 35px;
+        }
+
+        .quick-form h3 {
+            font-family: Georgia, serif;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .contact-input,
+        .contact-select,
+        .contact-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #d7e5dc;
+            border-radius: 10px;
+            padding: 13px 14px;
+            margin-bottom: 15px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            background: white;
+            color: #173d2b;
+        }
+
+        .contact-input:focus,
+        .contact-select:focus,
+        .contact-textarea:focus {
+            outline: none;
+            border-color: #087c45;
+            box-shadow: 0 0 0 3px #087c4515;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .contact-button {
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 10px;
+            padding: 13px 18px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .gold-button {
+            background: #d8b83e;
+            color: #173d2b;
+        }
+
+        .whatsapp-button {
+            background: #20c96a;
+            color: white;
+        }
+
+        .call-button {
+            background: white;
+            color: #173d2b;
+            border: 1px solid #d7e5dc;
+        }
+
+        .message-section {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .message-section h2 {
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .message-section > p {
+            color: #52675d;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .message-form {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #123d2b10;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #173d2b;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .contact-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .send-button {
+            background: #087c45;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 30px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .send-button:hover {
+            background: #056638;
+        }
+
+        .contact-details {
+            max-width: 1100px;
+            margin: 45px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .detail-card {
+            background: white;
+            border: 1px solid #dce9e0;
+            border-radius: 15px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .detail-card h3 {
+            color: #087c45;
+            margin-bottom: 10px;
+        }
+
+        .detail-card p {
+            color: #52675d;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-card a {
+            color: #087c45;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 750px) {
+            .quick-contact {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-info,
+            .quick-form {
+                padding: 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .contact-details {
+                grid-template-columns: 1fr;
+            }
+
+            .message-form {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        Welcome to Quranic Session | Online Quran & Arabic Academy
+    </div>
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                QURANIC SESSION
+                <span>Online Quran & Arabic Academy</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/courses">Courses</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+
+            <a href="/trial" class="nav-button">Book Free Trial</a>
+
+        </nav>
+    </header>
+
+    <main class="contact-page">
+
+        <section class="contact-heading">
+            <span>CONTACT US</span>
+            <h1>We'd Love to Hear From You</h1>
+            <p>
+                Have a question about Quran or Arabic classes?
+                Contact Quranic Session and our team will help you.
+            </p>
+        </section>
+
+        <!-- QUICK CONTACT -->
+        <section class="quick-contact">
+
+            <div class="quick-info">
+                <h2>In a hurry? Just leave your number</h2>
+
+                <p>
+                    Want to ask about our courses?
+                    Send us your name and WhatsApp number.
+                    We'll help you choose the right Quran learning plan.
+                </p>
+
+                <p class="gold-text">
+                    Quick and friendly support from Quranic Session.
+                </p>
+            </div>
+
+            <div class="quick-form">
+
+                <h3>Get Free Help</h3>
+
+                <form id="quickContactForm">
+
+                    <input class="contact-input"
+                           type="text"
+                           id="quickName"
+                           placeholder="Your name"
+                           required>
+
+                    <input class="contact-input"
+                           type="email"
+                           id="quickEmail"
+                           placeholder="Email address">
+
+                    <input class="contact-input"
+                           type="tel"
+                           id="quickPhone"
+                           placeholder="Phone / WhatsApp"
+                           required>
+
+                    <button type="submit"
+                            class="contact-button gold-button">
+                        Get Free Help
+                    </button>
+
+                </form>
+
+                <div class="contact-buttons" style="margin-top: 12px;">
+
+                    <a class="contact-button whatsapp-button"
+                       href="https://wa.me/447763476675"
+                       target="_blank">
+                        Chat on WhatsApp
+                    </a>
+
+                    <a class="contact-button call-button"
+                       href="tel:+447763476675">
+                        Call Us
+                    </a>
+
+                </div>
+
+                <p style="font-size: 12px; color: #52675d; margin-top: 18px;">
+                    Your contact details will be used to respond to your enquiry.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SEND MESSAGE FORM -->
+        <section class="message-section">
+
+            <h2>Send Us a Message</h2>
+
+            <p>
+                Complete the form below and our team will respond
+                as soon as possible.
+            </p>
+
+            <form class="message-form"
+                  action="/contact"
+                  method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="full_name">Full Name</label>
+
+                        <input class="contact-input"
+                               type="text"
+                               id="full_name"
+                               name="full_name"
+                               placeholder="Your name"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input class="contact-input"
+                               type="email"
+                               id="email"
+                               name="email"
+                               placeholder="your@email.com"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">Mobile / WhatsApp Number</label>
+
+                        <input class="contact-input"
+                               type="tel"
+                               id="whatsapp"
+                               name="whatsapp"
+                               placeholder="+44 0000 000000"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="country">Country</label>
+
+                        <select class="contact-select"
+                                id="country"
+                                name="country"
+                                required>
+
+                            <option value="">Select your country</option>
+                            <option>United Kingdom</option>
+                            <option>United States</option>
+                            <option>Canada</option>
+                            <option>Australia</option>
+                            <option>Pakistan</option>
+                            <option>Other</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="subject">Subject</label>
+
+                        <input class="contact-input"
+                               type="text"
+                               id="subject"
+                               name="subject"
+                               placeholder="How can we help?"
+                               required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="message">Message</label>
+
+                        <textarea class="contact-textarea"
+                                  id="message"
+                                  name="message"
+                                  placeholder="Tell us more about your enquiry..."
+                                  required></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="send-button">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- CONTACT DETAILS -->
+        <section class="contact-details">
+
+            <div class="detail-card">
+                <h3>WhatsApp</h3>
+                <p>
+                    <a href="https://wa.me/447763476675"
+                       target="_blank">
+                        +44 7763 476675
+                    </a>
+                </p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Phone</h3>
+                <p>
+                    <a href="tel:+447763476675">
+                        Call Quranic Session
+                    </a>
+                </p>
+            </div>
+
+            <div class="detail-card">
+                <h3>Free Trial</h3>
+                <p>
+                    <a href="/trial">
+                        Book Your Free Trial Class
+                    </a>
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <h2>Quranic Session</h2>
+        <p>Online Quran & Arabic Academy</p>
+        <p>WhatsApp: +44 7763476675</p>
+        <p>Learn Quran. Understand Islam. Strengthen Your Faith.</p>
+    </footer>
+
+    <script>
+        document.getElementById("quickContactForm").addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+                const name = document.getElementById("quickName").value;
+                const email = document.getElementById("quickEmail").value;
+                const phone = document.getElementById("quickPhone").value;
+
+                const message =
+                    "Hello Quranic Session! I need free help.\n\n" +
+                    "Name: " + name + "\n" +
+                    "Email: " + email + "\n" +
+                    "WhatsApp: " + phone;
+
+                const whatsappURL =
+                    "https://wa.me/447763476675?text=" +
+                    encodeURIComponent(message);
+
+                window.open(whatsappURL, "_blank");
+            }
+        );
+    </script>
+
+</body>
+</html>
