@@ -1,0 +1,1415 @@
+
+/* =====================================================
+   QURANIC SESSION
+   Online Quran & Arabic Academy
+   Clean Complete Stylesheet
+   Brand: Green + White + Gold
+===================================================== */
+
+
+/* =====================================================
+   1. BRAND COLORS & GLOBAL SETTINGS
+===================================================== */
+
+:root {
+    --primary-green: #07583f;
+    --dark-green: #06452e;
+    --light-green: #eaf3ed;
+    --soft-green: #f7faf6;
+
+    --gold: #c9a64b;
+    --light-gold: #e2bd4c;
+
+    --white: #ffffff;
+    --text-dark: #263b32;
+    --text-gray: #526157;
+    --border-color: #e1e9e2;
+
+    --shadow: 0 8px 25px rgba(7, 88, 63, 0.08);
+}
+
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Main website */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    background: var(--white);
+    color: var(--text-dark);
+}
+
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.35;
+    font-weight: 700;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-gray);
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    transition: color 0.3s ease;
+}
+
+
+/* =====================================================
+   2. TOP BAR
+===================================================== */
+
+.top-bar {
+    background: var(--dark-green);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 15px;
+}
+
+.top-bar p {
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   3. NAVIGATION
+===================================================== */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    padding: 18px 7%;
+    background: var(--white);
+
+    box-shadow: 0 2px 12px rgba(7, 88, 63, 0.08);
+}
+
+
+/* Academy logo */
+
+.logo {
+    color: var(--primary-green);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.logo span {
+    display: block;
+    margin-top: 4px;
+
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+
+/* Navigation button */
+
+.nav-button {
+    display: inline-block;
+
+    background: var(--gold);
+    color: var(--dark-green);
+
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.nav-button:hover {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+
+/* =====================================================
+   4. GENERAL BUTTONS
+===================================================== */
+
+.primary-button,
+.secondary-button,
+.enroll-btn,
+.course-button,
+.pricing-button,
+.why-choose-button {
+    display: inline-block;
+
+    padding: 13px 22px;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+
+/* Primary button */
+
+.primary-button {
+    background: var(--gold);
+    color: var(--dark-green);
+    border: 1px solid var(--gold);
+}
+
+.primary-button:hover {
+    background: var(--primary-green);
+    border-color: var(--primary-green);
+    color: var(--white);
+}
+
+
+/* Secondary button */
+
+.secondary-button {
+    background: transparent;
+    color: var(--primary-green);
+    border: 1px solid var(--primary-green);
+}
+
+.secondary-button:hover {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+
+/* =====================================================
+   5. HOME HERO SECTION
+===================================================== */
+
+.hero {
+    min-height: 450px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 70px 7%;
+
+    background: linear-gradient(
+        110deg,
+        var(--light-green),
+        var(--white)
+    );
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+
+/* Hero subtitle */
+
+.subtitle {
+    display: inline-block;
+
+    color: var(--primary-green);
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* Hero heading */
+
+.hero h1 {
+    margin: 20px 0;
+
+    color: var(--dark-green);
+    font-size: 46px;
+    line-height: 1.25;
+}
+
+
+/* Hero paragraph */
+
+.hero-content p {
+    margin-bottom: 28px;
+
+    color: var(--text-gray);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* Hero buttons */
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* =====================================================
+   6. STATISTICS SECTION
+===================================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+
+    padding: 35px 7%;
+
+    background: var(--dark-green);
+    color: var(--white);
+
+    text-align: center;
+}
+
+.stats h2 {
+    margin-bottom: 8px;
+
+    color: var(--light-gold);
+    font-size: 26px;
+}
+
+.stats p {
+    color: var(--white);
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   7. HOME COURSES SECTION
+===================================================== */
+
+.home-courses {
+    padding: 75px 20px;
+    background: var(--soft-green);
+}
+
+.courses-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* Courses heading */
+
+.courses-heading {
+    max-width: 750px;
+    margin: 0 auto 40px;
+
+    text-align: center;
+}
+
+.courses-subtitle {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.courses-heading h2 {
+    margin-bottom: 18px;
+
+    color: var(--primary-green);
+    font-size: 36px;
+}
+
+.courses-heading p {
+    margin-bottom: 12px;
+
+    color: var(--text-gray);
+    font-size: 16px;
+}
+
+
+/* Course cards grid */
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* Course card */
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(7, 88, 63, 0.14);
+}
+
+
+/* Course image */
+
+.course-image {
+    position: relative;
+
+    width: 100%;
+    height: 200px;
+
+    overflow: hidden;
+    background: var(--light-green);
+}
+
+.course-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+
+/* Course badge */
+
+.course-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+
+    padding: 6px 12px;
+    border-radius: 25px;
+
+    background: var(--white);
+    color: var(--primary-green);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.course-badge.popular {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+.course-badge.advanced {
+    background: #e9e0f4;
+    color: #5b3480;
+}
+
+.course-badge.intermediate {
+    background: #e5f0e7;
+    color: var(--primary-green);
+}
+
+
+/* Course content */
+
+.course-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    padding: 22px;
+}
+
+.course-label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: #087448;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.course-content h3 {
+    margin-bottom: 12px;
+
+    color: var(--primary-green);
+    font-size: 21px;
+}
+
+.course-content p {
+    margin-bottom: 15px;
+
+    color: var(--text-gray);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* Course information */
+
+.course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: 12px 0 18px;
+
+    color: #74613b;
+    font-size: 13px;
+}
+
+
+/* Course button */
+
+.course-button,
+.course-card .enroll-btn {
+    display: block;
+    width: 100%;
+
+    margin-top: auto;
+
+    background: var(--primary-green);
+    color: var(--white);
+
+    border: none;
+}
+
+.course-button:hover,
+.course-card .enroll-btn:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+
+/* =====================================================
+   8. COURSES PAGE
+===================================================== */
+
+.courses-banner {
+    padding: 75px 20px;
+
+    background: var(--light-green);
+    text-align: center;
+}
+
+.courses-banner span {
+    color: var(--primary-green);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.courses-banner h1 {
+    margin: 18px 0;
+
+    color: var(--primary-green);
+    font-size: 40px;
+}
+
+.courses-banner p {
+    max-width: 750px;
+    margin: 0 auto;
+
+    color: var(--text-gray);
+    font-size: 17px;
+}
+
+
+/* Courses page container */
+
+.courses-section {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 25px;
+}
+
+
+/* Support both old and current grid names */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* =====================================================
+   9. WHY CHOOSE US
+===================================================== */
+
+.why-choose-section {
+    padding: 80px 20px;
+    background: var(--white);
+}
+
+.why-choose-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* Section heading */
+
+.why-choose-heading {
+    max-width: 750px;
+    margin: 0 auto 50px;
+
+    text-align: center;
+}
+
+.why-choose-subtitle {
+    display: inline-block;
+    margin-bottom: 12px;
+
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.why-choose-heading h2 {
+    margin-bottom: 15px;
+
+    color: var(--primary-green);
+    font-size: 36px;
+}
+
+.why-choose-heading p {
+    color: var(--text-gray);
+    font-size: 16px;
+}
+
+.why-choose-line {
+    width: 70px;
+    height: 4px;
+
+    margin: 0 auto 20px;
+
+    background: var(--gold);
+    border-radius: 5px;
+}
+
+
+/* Benefits grid */
+
+.why-choose-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+
+/* Benefit cards */
+
+.why-choose-card {
+    padding: 30px 22px;
+
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    text-align: center;
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.why-choose-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(7, 88, 63, 0.13);
+}
+
+
+/* Benefit icons */
+
+.why-choose-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 20px;
+
+    background: var(--light-green);
+    border: 1px solid #d5e7d8;
+    border-radius: 50%;
+
+    font-size: 28px;
+}
+
+
+/* Benefit text */
+
+.why-choose-card h3 {
+    margin-bottom: 14px;
+
+    color: var(--primary-green);
+    font-size: 20px;
+}
+
+.why-choose-card p {
+    color: var(--text-gray);
+    font-size: 15px;
+}
+
+
+/* Why Choose Us CTA */
+
+.why-choose-cta {
+    margin-top: 55px;
+    padding: 45px 25px;
+
+    background: var(--primary-green);
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.why-choose-cta h3 {
+    margin-bottom: 15px;
+
+    color: var(--white);
+    font-size: 27px;
+}
+
+.why-choose-cta p {
+    margin-bottom: 25px;
+
+    color: #e5f1e9;
+    font-size: 16px;
+}
+
+.why-choose-button {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+.why-choose-button:hover {
+    background: var(--white);
+    color: var(--primary-green);
+}
+
+
+/* =====================================================
+   10. PRICING SECTION
+===================================================== */
+
+.pricing-section {
+    padding: 80px 20px;
+    background: var(--soft-green);
+}
+
+.pricing-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+
+/* Pricing heading */
+
+.pricing-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
+
+    text-align: center;
+}
+
+.pricing-heading h2 {
+    margin-bottom: 15px;
+
+    color: var(--primary-green);
+    font-size: 36px;
+}
+
+.pricing-heading p {
+    color: var(--text-gray);
+    font-size: 16px;
+}
+
+
+/* Pricing cards grid */
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* Pricing card */
+
+.pricing-card {
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Popular plan */
+
+.pricing-card.popular,
+.pricing-card.featured {
+    border: 2px solid var(--gold);
+    transform: translateY(-8px);
+}
+
+
+/* Pricing header */
+
+.pricing-card-header {
+    padding: 30px 25px;
+
+    background: var(--light-green);
+    text-align: center;
+}
+
+.pricing-card-header h3 {
+    margin-bottom: 10px;
+
+    color: var(--primary-green);
+    font-size: 24px;
+}
+
+.pricing-card-header p {
+    color: var(--text-gray);
+    font-size: 15px;
+}
+
+
+/* Pricing features */
+
+.pricing-features {
+    padding: 25px;
+}
+
+.pricing-features p {
+    margin-bottom: 12px;
+
+    color: var(--text-dark);
+    font-size: 15px;
+}
+
+
+/* Pricing button */
+
+.pricing-button {
+    display: block;
+    margin: 0 25px 25px;
+
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+.pricing-button:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+
+/* =====================================================
+   11. ABOUT US
+===================================================== */
+
+.about-section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 20px 30px;
+}
+
+.about-section h1,
+.about-section h2 {
+    margin: 30px 0 15px;
+
+    color: var(--primary-green);
+    font-size: 30px;
+}
+
+.about-section h2 {
+    padding-left: 15px;
+    border-left: 4px solid var(--gold);
+}
+
+.about-section p {
+    margin-bottom: 20px;
+
+    color: var(--text-gray);
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.about-section ul {
+    padding-left: 30px;
+
+    color: var(--text-gray);
+    line-height: 2;
+}
+
+
+/* =====================================================
+   12. CONTACT / TRIAL / ENROLLMENT FORMS
+===================================================== */
+
+.contact-section,
+.trial-section,
+.enrollment-section,
+.form-section {
+    padding: 70px 20px;
+    background: var(--soft-green);
+}
+
+
+/* Form container */
+
+.contact-container,
+.trial-container,
+.enrollment-container,
+.form-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+
+/* Form heading */
+
+.contact-section h1,
+.trial-section h1,
+.enrollment-section h1,
+.form-section h1 {
+    margin-bottom: 15px;
+
+    color: var(--primary-green);
+    font-size: 34px;
+    text-align: center;
+}
+
+.contact-section p,
+.trial-section p,
+.enrollment-section p,
+.form-section p {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+
+/* Forms */
+
+form,
+.contact-form,
+.trial-form,
+.enrollment-form {
+    padding: 30px;
+
+    background: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+}
+
+
+/* Form groups */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+/* Labels */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--primary-green);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+
+/* Inputs */
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    background: var(--white);
+    color: var(--text-dark);
+
+    border: 1px solid #cfdacf;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+
+/* Focus effect */
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-green);
+
+    box-shadow: 0 0 0 3px rgba(7, 88, 63, 0.10);
+}
+
+
+/* Textarea */
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+
+/* Submit buttons */
+
+form button,
+.contact-form button,
+.trial-form button,
+.enrollment-form button {
+    width: 100%;
+
+    padding: 14px 20px;
+
+    background: var(--primary-green);
+    color: var(--white);
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+form button:hover,
+.contact-form button:hover,
+.trial-form button:hover,
+.enrollment-form button:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+
+/* =====================================================
+   13. FOOTER
+===================================================== */
+
+.footer {
+    padding: 45px 20px;
+
+    background: var(--dark-green);
+    color: var(--white);
+
+    text-align: center;
+}
+
+.footer h2,
+.footer h3 {
+    margin-bottom: 15px;
+
+    color: var(--light-gold);
+}
+
+.footer p {
+    margin-bottom: 10px;
+
+    color: var(--white);
+    font-size: 15px;
+}
+
+.footer a {
+    color: var(--light-gold);
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--white);
+}
+
+
+/* =====================================================
+   14. ADMIN TABLES
+===================================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+th,
+td {
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: var(--primary-green);
+    color: var(--white);
+}
+
+tr:nth-child(even) {
+    background: var(--soft-green);
+}
+
+
+/* =====================================================
+   15. RESPONSIVE DESIGN - TABLETS
+===================================================== */
+
+@media (max-width: 992px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .courses-grid,
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .why-choose-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pricing-card.popular,
+    .pricing-card.featured {
+        transform: none;
+    }
+}
+
+
+/* =====================================================
+   16. RESPONSIVE DESIGN - MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 16px;
+    }
+
+    .top-bar p {
+        font-size: 13px;
+    }
+
+    .navbar {
+        padding: 20px 5%;
+        gap: 18px;
+    }
+
+    .logo {
+        text-align: center;
+        font-size: 21px;
+    }
+
+    .nav-links {
+        gap: 12px 18px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .nav-button {
+        font-size: 14px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        min-height: auto;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons a {
+        width: 100%;
+    }
+
+
+    /* Statistics */
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 30px 5%;
+    }
+
+    .stats h2 {
+        font-size: 22px;
+    }
+
+
+    /* Section headings */
+
+    .courses-heading h2,
+    .why-choose-heading h2,
+    .pricing-heading h2 {
+        font-size: 28px;
+    }
+
+    .courses-banner h1 {
+        font-size: 30px;
+    }
+
+
+    /* Course cards */
+
+    .home-courses {
+        padding: 50px 15px;
+    }
+
+    .courses-grid,
+    .course-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .course-content h3 {
+        font-size: 20px;
+    }
+
+    .course-content p {
+        font-size: 15px;
+    }
+
+
+    /* Why Choose Us */
+
+    .why-choose-section {
+        padding: 55px 15px;
+    }
+
+    .why-choose-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .why-choose-cta {
+        padding: 35px 20px;
+    }
+
+    .why-choose-cta h3 {
+        font-size: 23px;
+    }
+
+
+    /* Pricing */
+
+    .pricing-section {
+        padding: 55px 15px;
+    }
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* About */
+
+    .about-section {
+        margin: 35px auto;
+        padding: 15px 20px;
+    }
+
+    .about-section h1,
+    .about-section h2 {
+        font-size: 26px;
+    }
+
+    .about-section p {
+        font-size: 16px;
+    }
+
+
+    /* Forms */
+
+    .contact-section,
+    .trial-section,
+    .enrollment-section,
+    .form-section {
+        padding: 45px 15px;
+    }
+
+    form,
+    .contact-form,
+    .trial-form,
+    .enrollment-form {
+        padding: 22px 18px;
+    }
+
+    .contact-section h1,
+    .trial-section h1,
+    .enrollment-section h1,
+    .form-section h1 {
+        font-size: 28px;
+    }
+
+
+    /* Footer */
+
+    .footer {
+        padding: 35px 15px;
+    }
+
+    .footer p {
+        font-size: 14px;
+    }
+
+}
+
+/* =====================================
+   FOOTER SOCIAL MEDIA ICONS
+===================================== */
+
+.footer-social {
+    text-align: center;
+}
+
+.footer-social h3 {
+    margin-bottom: 20px;
+    color: var(--primary-green);
+    font-size: 22px;
+}
+
+.footer-social a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 55px;
+    height: 55px;
+
+    margin: 0 8px;
+
+    background: var(--primary-green);
+    color: var(--white);
+
+    font-size: 27px;
+
+    border-radius: 50%;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+
+.footer-social a:hover {
+    background: var(--gold);
+    color: var(--primary-green);
+
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+.hero-image img {
+    width: 100%;
+    max-width: 550px;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+}
